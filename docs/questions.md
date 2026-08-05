@@ -138,7 +138,7 @@ Two levels, both deliberately small:
   because conditions arrive from learned data and from a UI. Anything outside the
   grammar is refused rather than approximated.
 
-Jurisdiction rules ("this clause only in California") are the same mechanism with
+Jurisdiction rules ("this clause only in Munich") are the same mechanism with
 `jurisdiction` as the field. What is missing for a real deployment is a way for a
 lawyer to *author* a condition on an element in the review screen; the evaluator
 and the schema support it, the UI does not yet. **Partly built.**

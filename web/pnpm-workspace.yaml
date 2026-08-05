@@ -1,0 +1,12 @@
+# pnpm refuses to finish an install with an undeclared build script, so the decision
+# has to be recorded rather than left to whoever runs `pnpm install` first.
+#
+# sharp arrives as an optional transitive dependency of Next and exists to optimise
+# images for next/image, which nothing here uses. Skipping its native build keeps a
+# fresh clone from compiling libvips for no reason. Flip it to true if a screen ever
+# starts serving optimised images.
+#
+# pnpm 11 reads the decision here; pnpm 10 reads `pnpm.ignoredBuiltDependencies` in
+# package.json. Both say the same thing, so either version installs cleanly.
+allowBuilds:
+  sharp: false

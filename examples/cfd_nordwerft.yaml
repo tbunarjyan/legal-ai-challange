@@ -1,0 +1,94 @@
+# Claim for damages. A new case, not one of the three learned from.
+#
+# The itemised amounts are intake values; the three subtotals and the total are
+# not, because the template marked them computed. The renderer adds them up, the
+# relief sought reuses the same figure rather than a second typed one, and the
+# money_subtotals check then verifies the finished text independently.
+doc_type: cfd
+
+values:
+  case_no: CFD-2026-207
+  court: Regional Court Hamburg
+  date_filed: May 20, 2026
+
+  plaintiff_name: Nordwerft Reederei GmbH
+  plaintiff_address: Grosse Elbstraße 88, 22767 Hamburg, Germany
+  plaintiff_legal_representative: Dr. Katharina Berg, Attorney
+  plaintiff_registration: HRB 154 227
+
+  defendant_name: Maritime Systems Engineering GmbH
+  defendant_address: Werftstraße 4, 24143 Kiel, Germany
+  defendant_legal_representative: Rechtsanwalt Jonas Peters
+  defendant_registration: HRB 98 431
+
+  contract_date: March 12, 2025
+  contract_value: "€2,400,000"
+  deadline_date: November 1, 2025
+  interest_start_date: December 1, 2025
+  # The factual background states the lost business; the damages schedule below
+  # itemises the same figure.
+  lost_contract_value: "€85,000"
+
+  # Damages, as itemised in the case file.
+  client_penalty_payments_amount: "€120,000"
+  lost_charter_contracts_amount: "€85,000"
+  emergency_solution_costs_amount: "€40,000"
+  additional_labor_costs_due_to_delay_amount: "€25,000"
+  lost_profits_on_delayed_project_completion_amount: "€60,000"
+  legal_and_expert_fees_amount: "€20,000"
+
+# The statutory groupings differ across the three filings learned from, so the
+# template keeps each heading optional and the case chooses which ones apply.
+include_optional:
+  - legal_grounds.00
+  - legal_grounds.02
+  - legal_grounds.04
+  - legal_grounds.06
+  - legal_grounds.08
+  - relief_sought.08
+
+narrative:
+  factual_background.00: "1. **Contract Formation**"
+  factual_background.06: |-
+    - Defendant delivered the navigation suite on February 9, 2026, 100 days after the contractual deadline.
+    - The radar module failed acceptance testing twice.
+    - Plaintiff gave notice of default on November 4, 2025 and set a remedy period of four weeks, which expired without a working delivery.
+  factual_background.08: |-
+    3. **Consequences of the Delay**
+    - Two chartered vessels were held at berth for the winter shipping season.
+    - Plaintiff hired a third party to install an interim navigation solution.
+  legal_grounds.05: >-
+    - Delivery was 100 days late and the remedy period Plaintiff set expired
+    without performance.
+  legal_grounds.07: |-
+    3. **Defective Performance (§ 634 BGB)**
+    - The radar module did not meet the acceptance criteria in the agreement.
+  relief_sought.01: "1. **Primary Relief:**"
+  relief_sought.07: >-
+    - Award the costs of this action, including attorney's and expert fees.
+  conclusion.00: >-
+    Defendant delivered the navigation system 100 days late and defective, and did
+    not remedy the defects within the period set. Plaintiff is entitled to the
+    damages itemised above together with pre-judgment interest.
+
+  # The damages groups, the exhibit list, the witnesses and the signature block
+  # come from the case file. Note that the subtotal lines are not listed here:
+  # they are computed while the document is written.
+  block:damages_claimed.00: "1. **Direct Damages:**"
+  block:damages_claimed.06: "3. **Additional Costs:**"
+  block:documents_attached.01: |-
+    - B. Notice of Default dated November 4, 2025
+    - C. Acceptance Test Reports, December 2025 and January 2026
+    - D. Charter Party Agreements for MV Elbstrom and MV Kielforde
+    - E. Invoice for interim navigation solution
+    - F. Expert Report of Dipl.-Ing. Ralf Möller dated March 2, 2026
+  block:witness_list.00: |-
+    1. **Sven Lorenzen** - Technical Director, on the acceptance testing
+    2. **Maren Kohl** - Chartering Manager, on the vessels held at berth
+    3. **Dipl.-Ing. Ralf Möller** - Court-appointed expert, on the radar defects
+  block:conclusion.03: |-
+    Dr. Katharina Berg
+    Rechtsanwältin
+    Berg & Partner
+    Ballindamm 27, 20095 Hamburg
+  block:conclusion.05: "**Signature:** [Dr. Katharina Berg]"

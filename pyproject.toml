@@ -1,0 +1,53 @@
+[project]
+name = "lps"
+version = "0.1.0"
+description = "Legal document pattern learning system - learns templates from example filings and drafts new ones"
+requires-python = ">=3.11"
+dependencies = [
+    # Every schema in the system is a Pydantic model; the contract layer that
+    # validates LLM output is built on it.
+    "pydantic>=2.7",
+    # The HTTP API the web app talks to. FastAPI because the domain models are
+    # already Pydantic, so a route can return a Template unchanged and the wire
+    # format is the validated model rather than a hand-written copy of it.
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    # Multipart parsing, for PDF upload.
+    "python-multipart>=0.0.9",
+    # CLI argument parsing and output.
+    "typer>=0.12",
+    "rich>=13.0",
+    # config.yaml, the case facts files and the eval ground truth.
+    "pyyaml>=6.0",
+    # Rendering uploaded PDF pages for the vision model. A required dependency
+    # rather than an extra, because a lawyer uploading a PDF is the entry point to
+    # the whole system, not an optional path through it.
+    "pymupdf>=1.24",
+]
+
+# No vendor SDK is required to install or test this system: the offline provider
+# needs none of them, and each live backend imports its own lazily. Install the
+# one you have a key for, or `.[live]` for all four.
+[project.optional-dependencies]
+# httpx is what fastapi.testclient drives the API through, so the API tests need it.
+dev = ["pytest>=8.0", "httpx>=0.27"]
+cursor = ["cursor-sdk>=0.1.0"]
+openai = ["openai>=1.40"]
+anthropic = ["anthropic>=0.34"]
+gemini = ["google-genai>=1.0"]
+live = ["cursor-sdk>=0.1.0", "openai>=1.40", "anthropic>=0.34", "google-genai>=1.0"]
+
+[project.scripts]
+lps = "lps.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lps"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# "." so `tests.test_provider` imports resolve under a bare `pytest`, not only `python -m pytest`.
+pythonpath = ["src", "."]

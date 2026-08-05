@@ -1,0 +1,316 @@
+{
+  "steps": [
+    0.2,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.01
+  ],
+  "best": 0.35,
+  "points": [
+    {
+      "doc_type": "dps",
+      "threshold": 0.2,
+      "slot_recall": 0.5341,
+      "line_recall": 0.368,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 24,
+      "variants": 28,
+      "required": 21,
+      "defects": [],
+      "invariants": 10
+    },
+    {
+      "doc_type": "dps",
+      "threshold": 0.3,
+      "slot_recall": 0.5636,
+      "line_recall": 0.368,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 23,
+      "variants": 21,
+      "required": 19,
+      "defects": [],
+      "invariants": 10
+    },
+    {
+      "doc_type": "dps",
+      "threshold": 0.35,
+      "slot_recall": 0.5755,
+      "line_recall": 0.368,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 22,
+      "variants": 19,
+      "required": 19,
+      "defects": [],
+      "invariants": 10
+    },
+    {
+      "doc_type": "dps",
+      "threshold": 0.4,
+      "slot_recall": 0.594,
+      "line_recall": 0.368,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 22,
+      "variants": 16,
+      "required": 17,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 1."
+      ],
+      "invariants": 10
+    },
+    {
+      "doc_type": "dps",
+      "threshold": 0.5,
+      "slot_recall": 0.6183,
+      "line_recall": 0.368,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 22,
+      "variants": 13,
+      "required": 16,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 1."
+      ],
+      "invariants": 10
+    },
+    {
+      "doc_type": "dps",
+      "threshold": 0.6,
+      "slot_recall": 0.6221,
+      "line_recall": 0.368,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 22,
+      "variants": 13,
+      "required": 16,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 1."
+      ],
+      "invariants": 10
+    },
+    {
+      "doc_type": "dps",
+      "threshold": 0.7,
+      "slot_recall": 0.6425,
+      "line_recall": 0.3614,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 21,
+      "variants": 10,
+      "required": 14,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 1."
+      ],
+      "invariants": 10
+    },
+    {
+      "doc_type": "dps",
+      "threshold": 0.8,
+      "slot_recall": 0.6453,
+      "line_recall": 0.3582,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 21,
+      "variants": 8,
+      "required": 13,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 1."
+      ],
+      "invariants": 9
+    },
+    {
+      "doc_type": "dps",
+      "threshold": 0.9,
+      "slot_recall": 0.642,
+      "line_recall": 0.3549,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 21,
+      "variants": 8,
+      "required": 13,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 1."
+      ],
+      "invariants": 9
+    },
+    {
+      "doc_type": "dps",
+      "threshold": 1.01,
+      "slot_recall": 0.642,
+      "line_recall": 0.3549,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 21,
+      "variants": 8,
+      "required": 13,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 1."
+      ],
+      "invariants": 9
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 0.2,
+      "slot_recall": 0.3311,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 26,
+      "variants": 17,
+      "required": 26,
+      "defects": [
+        "date_order: interest_start_date (2025-12-01) is after factual_background_12__date_1 (2024-01-20)",
+        "item_count: Expected 3 item(s) in factual_background, found 2.",
+        "item_count: Expected 3 item(s) in damages_claimed, found 2."
+      ],
+      "invariants": 11
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 0.3,
+      "slot_recall": 0.3574,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 22,
+      "variants": 11,
+      "required": 22,
+      "defects": [
+        "item_count: Expected 3 item(s) in damages_claimed, found 2."
+      ],
+      "invariants": 11
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 0.35,
+      "slot_recall": 0.3836,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 21,
+      "variants": 9,
+      "required": 21,
+      "defects": [],
+      "invariants": 11
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 0.4,
+      "slot_recall": 0.4127,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 19,
+      "variants": 7,
+      "required": 19,
+      "defects": [
+        "item_count: Expected 3 item(s) in factual_background, found 2."
+      ],
+      "invariants": 11
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 0.5,
+      "slot_recall": 0.463,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 17,
+      "variants": 2,
+      "required": 17,
+      "defects": [
+        "item_count: Expected 3 item(s) in factual_background, found 2."
+      ],
+      "invariants": 11
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 0.6,
+      "slot_recall": 0.5048,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 16,
+      "variants": 1,
+      "required": 16,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 0.",
+        "item_count: Expected 3 item(s) in factual_background, found 2."
+      ],
+      "invariants": 11
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 0.7,
+      "slot_recall": 0.5048,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 16,
+      "variants": 1,
+      "required": 16,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 0.",
+        "item_count: Expected 3 item(s) in factual_background, found 2."
+      ],
+      "invariants": 11
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 0.8,
+      "slot_recall": 0.5048,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 16,
+      "variants": 1,
+      "required": 16,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 0.",
+        "item_count: Expected 3 item(s) in factual_background, found 2."
+      ],
+      "invariants": 11
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 0.9,
+      "slot_recall": 0.5048,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 16,
+      "variants": 1,
+      "required": 16,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 0.",
+        "item_count: Expected 3 item(s) in factual_background, found 2."
+      ],
+      "invariants": 11
+    },
+    {
+      "doc_type": "cfd",
+      "threshold": 1.01,
+      "slot_recall": 0.5048,
+      "line_recall": 0.2235,
+      "type_conformance": 1.0,
+      "collisions": [],
+      "elements": 16,
+      "variants": 1,
+      "required": 16,
+      "defects": [
+        "item_count: Expected 6 item(s) in documents_attached, found 0.",
+        "item_count: Expected 3 item(s) in factual_background, found 2."
+      ],
+      "invariants": 11
+    }
+  ]
+}

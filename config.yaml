@@ -1,0 +1,352 @@
+# =============================================================================
+# Legal Pattern System - the one configuration file.
+#
+# Every tunable in the system lives here: where the files are, which model each
+# agent role calls, what a run is allowed to spend, and the thresholds pattern
+# detection uses. The package carries no second copy of these values, so a key
+# that is missing from this file is a startup error naming the key rather than a
+# silent fallback to something hidden in the source.
+#
+# What is deliberately NOT here: the regular expressions that parse the corpus
+# markdown (headings, bold key/value lines, bullet shapes). Those describe the
+# input format rather than a choice a developer makes, so they stay next to the
+# code that uses them.
+#
+# Point LPS_CONFIG at another file to run with a different configuration.
+# =============================================================================
+
+# The document types the system learns. `directory` is the folder under the
+# corpus path; `label` is what the CLI and the app show a lawyer.
+doc_types:
+  dps:
+    label: Dismissal Protection Suit
+    directory: dismissal_protection_suits
+  cfd:
+    label: Claim for Damages
+    directory: claims_for_damages
+
+# Relative to the project root.
+paths:
+  corpus: corpus
+  prompts: prompts
+  data: data
+  cache: cache
+  # Where an uploaded PDF and its transcribed markdown are kept, under `data`.
+  uploads: uploads
+  # Relative to the data directory above, so that pointing `data` elsewhere moves
+  # every piece of run state with it.
+  database: lps.db
+  # Empty working directory handed to a Cursor agent. The agent is only asked to
+  # return text, so it gets nothing to touch.
+  scratch: scratch
+
+# -----------------------------------------------------------------------------
+# Model backends
+#
+# Four live backends and one offline stand-in, behind one text-in/text-out
+# interface. Whichever one you have a key for will work; nothing above the
+# provider package knows which is in use.
+#
+#   active: fake | cursor | openai | anthropic | gemini | auto
+#           `auto` picks the first backend in auto_order whose API key is set,
+#           and falls back to `fake` when none is.
+#
+# Model IDs are checked against the backend's own model list on the first live
+# call, so a stale ID fails immediately with the IDs your account can use.
+# Run `lps providers` to see the keys that are set and the models available.
+# -----------------------------------------------------------------------------
+provider:
+  active: openai
+  auto_order: [cursor, openai, anthropic, gemini]
+
+  # Every backend is on its cheapest tier. A full `lps demo` is 50 calls with
+  # roughly 85k input and 20k output tokens, which is about 4 cents on OpenAI, 2
+  # cents on Gemini and 18 cents on Anthropic. On flagship tiers the same run is
+  # a dollar or more, for work that is mostly closed-enum classification and
+  # short paragraphs of prose.
+  #
+  # If quality disappoints, move one role at a time rather than all four. The
+  # order worth trying:
+  #   synthesizer - the load-bearing one. Runs once per learn run, names every
+  #                 variable, and has to return a large valid JSON object. If a
+  #                 learn run starts failing its contract, raise this first.
+  #   drafter     - writes the client-facing prose. Raise this if the prose is
+  #                 competent but flat.
+  #   critic      - reads rather than writes. Rarely worth raising.
+  #   annotator   - closed-enum classification over a handful of section titles.
+  #                 Cost here scales with corpus size, so it should stay cheap.
+  backends:
+    fake:
+      # The deterministic offline stand-in: rule-based answers, no network, no
+      # key, no cost. The model names are labels that only distinguish cache
+      # entries from a live backend's.
+      api_key_env: null
+      package: null
+      models:
+        annotator: offline-rules
+        synthesizer: offline-rules
+        drafter: offline-rules
+        critic: offline-rules
+        # No vision, so PDF ingestion falls back to the embedded text layer.
+        transcriber: offline-text-layer
+
+    cursor:
+      api_key_env: CURSOR_API_KEY
+      package: cursor-sdk
+      # Retries when an agent run never started and the SDK says it is retryable.
+      max_retries: 2
+      # The Cursor SDK exposes no sampling or output-length controls.
+      temperature: null
+      max_output_tokens: null
+      timeout_seconds: null
+      # composer-2.5 is the fast, cheap tier. The step up for the synthesizer or
+      # the drafter is claude-4.6-sonnet-medium-thinking.
+      models:
+        annotator: composer-2.5
+        synthesizer: composer-2.5
+        drafter: composer-2.5
+        critic: composer-2.5
+        # The SDK adapter sends no images, so ingestion uses the text layer here.
+        transcriber: composer-2.5
+
+    openai:
+      api_key_env: OPENAI_API_KEY
+      package: openai
+      max_retries: 2
+      # The GPT-5.6 family rejects a non-default temperature, so it is left unset.
+      # Set a number here for a model that accepts one.
+      temperature: null
+      max_output_tokens: 8000
+      timeout_seconds: 180
+      # $0.20 / $1.25 per million tokens. Steps up: gpt-5.4-mini ($0.75/$4.50),
+      # then gpt-5.6-luna ($1/$6), terra ($2.50/$15), sol ($5/$30).
+      models:
+        annotator: gpt-5.4-nano
+        synthesizer: gpt-5.4-nano
+        drafter: gpt-5.4-nano
+        critic: gpt-5.4-nano
+        transcriber: gpt-5.4-nano
+
+    anthropic:
+      api_key_env: ANTHROPIC_API_KEY
+      package: anthropic
+      max_retries: 2
+      # Claude Sonnet 5 returns 400 for a non-default temperature.
+      temperature: null
+      max_output_tokens: 8000
+      timeout_seconds: 180
+      # $1 / $5 per million tokens, the cheapest Claude. The step up is
+      # claude-sonnet-5 ($3/$15), which also rejects a set temperature.
+      models:
+        annotator: claude-haiku-4-5
+        synthesizer: claude-haiku-4-5
+        drafter: claude-haiku-4-5
+        critic: claude-haiku-4-5
+        transcriber: claude-haiku-4-5
+
+    gemini:
+      api_key_env: GEMINI_API_KEY
+      package: google-genai
+      max_retries: 2
+      # Gemini 3.x ignores sampling parameters and reasons by thinking level.
+      temperature: null
+      max_output_tokens: 8000
+      timeout_seconds: 180
+      # $0.10 / $0.40 per million tokens, the cheapest Gemini there is. Steps up:
+      # gemini-3.5-flash-lite ($0.30/$2.50), then gemini-3.6-flash ($1.50/$7.50).
+      models:
+        annotator: gemini-2.5-flash-lite
+        synthesizer: gemini-2.5-flash-lite
+        drafter: gemini-2.5-flash-lite
+        critic: gemini-2.5-flash-lite
+        transcriber: gemini-2.5-flash-lite
+
+# -----------------------------------------------------------------------------
+# Spend limits. A run that hits one stops and keeps its partial artifact and its
+# trace, rather than quietly spending more.
+# -----------------------------------------------------------------------------
+budget:
+  learn_base_calls: 4         # ceiling is learn_base_calls + docs_in_batch
+  generate_base_calls: 4      # ceiling is generate_base_calls + generated_spans
+  max_repair_attempts: 1      # repair calls per contract failure, then one fresh retry
+  max_workers: 4              # agent calls run concurrently per stage
+
+# How much of a bad reply is carried where, in characters.
+contract:
+  max_raw_in_repair: 2000     # into the repair prompt, so the model sees its own output
+  max_raw_in_trace: 4000      # into the stored trace, so a human can read the failure
+
+# -----------------------------------------------------------------------------
+# PDF ingestion
+#
+# A lawyer uploads PDFs, and this system learns from markdown, so every page is
+# rendered to an image and read by a vision model. Vision rather than the
+# embedded text layer because a text layer gives you a stream of positioned
+# fragments and no structure: recovering "this line is a heading, that one is a
+# key/value field, these three are one wrapped sentence" from font sizes and
+# coordinates is a pile of heuristics that breaks on the next firm's letterhead.
+# A vision model reads the page the way the lawyer does.
+#
+# Cost is controlled by DPI, and the ceiling is set by the vendors, not by taste:
+#
+#   OpenAI tiles an image after scaling the short side to 768px, so for A4 every
+#   render above ~93 DPI is discarded before the model sees it. Measured on
+#   samples/real: 96 DPI and 200 DPI both cost 1105 image tokens, while the 200
+#   DPI upload is four times the bytes. Paying for those pixels buys nothing.
+#
+#   Anthropic charges by area (about width*height/750 tokens), so there DPI costs
+#   linearly and a high setting is billed in full.
+#
+# 96 DPI renders A4 at 794x1123, which is ~74KB greyscale and reads 10pt text
+# reliably. Below ~90 the model starts guessing at small print, and a misread
+# figure in a legal filing is worse than a cent of spend. Raise this only for a
+# document you have watched it get wrong.
+# -----------------------------------------------------------------------------
+ingestion:
+  dpi: 96
+  # Greyscale: legal filings carry no information in colour, and it cuts the
+  # upload by about a third. Token cost is set by dimensions, not bytes.
+  greyscale: true
+  # Hard ceiling on the rendered long edge, in pixels. Guards against an outsized
+  # page (a scanned A3 exhibit) quietly becoming an expensive image.
+  max_pixels_long_edge: 1400
+  # Refuse a document longer than this rather than spend a page at a time
+  # through it. The corpus this system learns from is 2-20 pages.
+  max_pages: 40
+  # Pages transcribed concurrently.
+  max_workers: 4
+  # A page whose transcript is shorter than this many characters is reported as
+  # suspect: usually a blank page, sometimes a failed read worth a second look.
+  min_page_characters: 40
+  # When the page image comes back unreadable or the backend has no vision at
+  # all, fall back to the embedded text layer instead of failing the upload. The
+  # result is marked degraded, and `lps ingest` says so.
+  fallback_to_text_layer: true
+
+# -----------------------------------------------------------------------------
+# Pattern detection. These come from an N=5 / N=3 corpus, so they are parameters
+# rather than constants; `lps eval` reports the effect of changing them.
+# -----------------------------------------------------------------------------
+induction:
+  # Masked lines this similar are treated as one pattern.
+  near_match_ratio: 0.88
+  # A line must appear in this many documents to count as shared.
+  min_shared_support: 2
+  # Style exemplars carried per generated span.
+  max_exemplars: 4
+  # Second pass, applied only to lines that carry the same slots and never appear
+  # in the same document. Those two conditions are what make a looser threshold
+  # safe: "Award severance compensation of {x}" and "If reinstatement is not
+  # feasible, award severance compensation of {x}" are one clause the firm
+  # phrases two ways, and rendering both would say the same thing twice.
+  #
+  # Cosine in the token space fitted per batch, not a character ratio, so this
+  # number is not comparable to the character threshold above. Set by
+  # `lps calibrate`: over a ten-step sweep it is the only value that fails no check
+  # on either corpus, and the failures on each side are different. Above it, at 0.40,
+  # the three wordings of the employment contract exhibit stop being one element -
+  # the weakest pair of the three scores 0.369 - so its support falls under the
+  # majority line and five exhibits vanish from every dismissal suit. Below it, at
+  # 0.30, a damages schedule folds two of its line items into one and an amount stops
+  # being asked for. One number is doing both jobs; sweep it again when the corpus
+  # grows. See docs/evaluation.md.
+  variant_similarity: 0.35
+  # An element supported by less than half the corpus is not the firm's default
+  # wording. It stays in the template, off by default, for a human to switch on.
+  majority_support: 0.5
+  # Documents that must agree before two detected values are called the same value.
+  # One document is a coincidence: with three dates in a filing, two unrelated ones
+  # matching in a single document says nothing. Two is the smallest number that is
+  # evidence, which is all an N=3 corpus can offer.
+  min_coreference_docs: 2
+  # Shortest word allowed to prove that two sentences are about the same thing.
+  # Below four characters the matches are function words: "the", "on", "of".
+  min_anchor_length: 4
+  # A word carried by more than this share of the shared lines is treated as too
+  # common to prove that two sentences are about the same value. Frequency decides,
+  # so no domain word list is hard-coded here.
+  #
+  # On these two corpora the ceiling is inert: the commonest word ("plaintiff")
+  # reaches 13% of lines, because these filings vary their wording. It is a guard
+  # for a repetitive corpus, where a term in most lines would otherwise license a
+  # merge between any two values that happened to match.
+  max_anchor_line_share: 0.4
+  # Shortest run of items that counts as a list worth enforcing a length on.
+  min_list_length: 2
+  # Structural list shapes to detect, learned per section because the same shape
+  # appears in several sections at different lengths.
+  list_shapes:
+    lettered_items: '^-\s+[A-Z]\.\s'
+    numbered_items: '^\d+\.\s+\*\*'
+  # Party and metadata fields whose values are case-specific enough to mask.
+  # Free-text fields are left alone.
+  masked_party_fields:
+    - name
+    - company
+    - address
+    - position
+    - department
+    - employee_id
+    - hire_date
+    - legal_representative
+    - hr_contact
+    - registration
+
+templating:
+  max_generated_lines: 12     # exemplar lines per section in a drafting payload
+  max_example_values: 3       # example values per variable in a payload
+  max_block_exemplars: 4      # exemplars kept on an optional block
+  position_scale: 1000        # mean normalised position -> integer order_index
+
+agents:
+  # Roles are visible from a section's opening lines, and short payloads are
+  # cheap, so the annotator never sees the whole section.
+  max_lines_per_section: 14
+  # Lawyer (before, after) pairs carried into a drafting prompt.
+  max_style_edits: 3
+  # Bumped by hand when a prompt changes, so old cache entries and traces stay
+  # attributable to the prompt that produced them.
+  prompt_version: v1
+
+pipeline:
+  # One document has no shared structure to find, so learning refuses below this.
+  min_docs_to_learn: 2
+
+observability:
+  # How much of a run is narrated to the terminal as it happens. `info` is one line
+  # per stage and one per model call; `debug` adds the prompt and payload sizes.
+  # LPS_LOG_LEVEL overrides this, which is the usual way to turn it up for one run.
+  log_level: info
+
+validation:
+  # Rounding slack when checking that amounts sum, in euros.
+  money_tolerance: 0.01
+  # Date formats the checks accept, in order.
+  date_formats:
+    - '%B %d, %Y'
+    - '%d %B %Y'
+    - '%Y-%m-%d'
+  # A drafted passage must not restate a template line or another passage. Weaker
+  # models answer the whole section in every gap they are given, so this is
+  # checked rather than merely asked for in the prompt.
+  repetition:
+    # Lines shorter than this are too small to judge: a repeated party name or a
+    # short label is normal in a filing, a repeated sentence is not.
+    min_words: 8
+    # Similarity above which two lines are the same sentence. Reformatting and
+    # markup differences are normalised away before comparing, so this only has
+    # to absorb small wording changes.
+    similarity: 0.85
+
+# The jurisdiction's acts. Citations outside this list plus whatever the corpus
+# contained are treated as invented and blocked.
+legal:
+  statute_acts: [KSchG, BGB, BetrVG, AGG]
+
+feedback:
+  # Times the same edit must recur before it is proposed as a template amendment.
+  promotion_threshold: 2
+
+evaluation:
+  # Below this, holding one document out leaves nothing worth learning from.
+  min_corpus: 3

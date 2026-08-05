@@ -1,0 +1,90 @@
+# Dismissal protection suit. A new case, not one of the five learned from.
+#
+# Three kinds of key appear below:
+#   <variable>          a typed value the template asks for by name
+#   <element_id>        case material for one gap in the prose, which the drafter
+#                       writes up and the critic then reviews
+#   block:<element_id>  the lawyer's own text, inserted verbatim and not reviewed
+#                       by the critic, or `omit` to drop that gap entirely
+doc_type: dps
+
+values:
+  case_no: DPS-2026-114
+  court: Labor Court Munich
+  date_filed: July 14, 2026
+
+  plaintiff_name: Petra Neumann
+  plaintiff_address: Isarstraße 12, 80469 Munich, Germany
+  plaintiff_employee_id: EMP-2020-0312
+  plaintiff_position: Quality Assurance Engineer
+  plaintiff_department: Manufacturing Quality
+  plaintiff_hire_date: March 1, 2020
+
+  defendant_company: Bavarian Precision Systems GmbH
+  defendant_address: Dachauer Straße 210, 80992 Munich, Germany
+  defendant_legal_representative: Dr. Katrin Vogel, Attorney
+  defendant_hr_contact: Michael Brandt, Head of HR
+
+  contract_date: February 10, 2020
+  notice_date: April 3, 2026
+  termination_date: June 30, 2026
+  salary_continuation_start: July 1, 2026
+
+  # severance_amount is 6 * monthly_salary in every filing learned from, so the
+  # template suggests the figure and the derivation check verifies it.
+  monthly_salary: "€6,900"
+  severance_amount: "€41,400"
+
+# Clauses a minority of the corpus used. The template keeps them out of the
+# default document, so this case switches on the ones it needs.
+include_optional:
+  - relief_sought.06
+  - relief_sought.16
+  - legal_grounds.08
+
+narrative:
+  factual_background.09: |-
+    - The stated reason was "consolidation of quality functions at the Regensburg site".
+    - No prior warning, hearing or offer of transfer was given.
+    - The Plaintiff learned of the decision from a group email to her department.
+  factual_background.15: |-
+    - Defendant advertised two Quality Assurance Engineer positions in Munich in the same week the notice was served, and filled one of them in May 2026.
+    - The Plaintiff's last three performance reviews were rated "exceeds expectations".
+  legal_grounds.03: >-
+    - The Regensburg consolidation was announced after the notice was served, so no
+    urgent operational necessity existed on April 3, 2026.
+  legal_grounds.07: >-
+    - The works council was informed on the day the notice was served rather than
+    consulted beforehand, contrary to § 102 BetrVG.
+  relief_sought.12: >-
+    - Award damages for lost wages and benefits from the termination date until
+    reinstatement.
+  conclusion.00: >-
+    The dismissal of Petra Neumann was socially unjustified and procedurally
+    defective. Defendant replaced the position it claimed to have eliminated and
+    bypassed the works council. Plaintiff is entitled to reinstatement and to
+    continued salary as requested.
+
+  # Exhibit lists, witnesses and the signature block come out of the case file and
+  # the firm's letterhead, so there is nothing for a model to write. Exhibits A
+  # and B are slot lines the template fills itself; C to F are supplied here.
+  block:documents_attached.03: |-
+    - C. Performance Reviews 2023-2025
+    - D. Job advertisement for Quality Assurance Engineer, Munich, April 2026
+    - E. Works Council Notification dated April 3, 2026
+    - F. Salary Statements January 2025 - June 2026
+  block:witness_list.00: |-
+    1. **Ingrid Haas** - Quality Manager, can testify to the Plaintiff's performance
+    2. **Stefan Roth** - Works Council Chair, on the timing of the notification
+    3. **Julia Wenzel** - Recruiter, on the Munich vacancies advertised in April 2026
+  block:conclusion.04: |-
+    Dr. Elisabeth Hoffmann
+    Rechtsanwältin
+    Hoffmann & Associates
+    Sendlinger Straße 89, 80331 Munich
+  block:conclusion.06: "**Signature:** [Dr. Elisabeth Hoffmann]"
+
+  # The opening gaps of these sections restate values the slot lines below them
+  # already state, so this case drops them.
+  block:factual_background.03: omit
+  block:relief_sought.01: omit

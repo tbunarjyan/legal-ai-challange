@@ -1,0 +1,40 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+# API keys only. `.env.example` lists the four that are read.
+.env
+
+# Runtime state, all of it reproducible with `lps demo --reset`. The -wal and -shm
+# sidecars belong to WAL mode and are always there while a server is running.
+data/lps.db*
+data/scratch/
+data/uploads/
+
+# Generated documents, transcribed PDFs and the screenshots. The inputs under
+# samples/ are kept, because a real filing to test ingestion against is worth
+# committing; what a run makes out of them is not, and `make reset` deletes it.
+#
+# Not ignored: eval/results/eval.json. It is the measured output behind the numbers
+# quoted in PROGRESS.md and docs/evaluation.md, it carries no timestamps or run ids,
+# and an offline eval reproduces it byte for byte - so it reads as evidence in the
+# repository rather than as churn.
+out/
+
+# The web app's installed dependencies and build output. The lockfile is committed,
+# so an install is reproducible without either of these.
+web/node_modules/
+web/.next/
+web/next-env.d.ts
+web/*.tsbuildinfo
+web/.pnpm-store/
+.pnpm-store/
+
+# The cache is designed to be committable, so a recorded live run can be replayed
+# without paying for it again. Left out for now because committing it is a decision
+# about what belongs in a repository, not a default: the offline entries regenerate
+# instantly, and the live ones are one run on one backend.
+cache/

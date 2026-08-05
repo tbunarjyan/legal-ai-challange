@@ -1,0 +1,365 @@
+{
+  "doc_types": [
+    {
+      "doc_type": "dps",
+      "template_id": "dps-v1",
+      "in_sample_coverage": 0.4927,
+      "means": {
+        "line_recall": 0.368,
+        "slot_recall": 0.5755,
+        "intake_sufficiency": 0.7789,
+        "type_conformance": 1.0,
+        "citation_recall": 0.92
+      },
+      "detection_rate": 1.0,
+      "holdouts": [
+        {
+          "doc_id": "dps_001",
+          "learned_from": [
+            "dps_002",
+            "dps_003",
+            "dps_004",
+            "dps_005"
+          ],
+          "line_recall": 0.4098,
+          "slot_recall": 0.65,
+          "intake_sufficiency": 0.7895,
+          "unfilled": [
+            "contract_date",
+            "monthly_salary",
+            "salary_continuation_start",
+            "severance_amount"
+          ],
+          "type_conformance": 1.0,
+          "type_failures": [],
+          "citation_recall": 1.0,
+          "unknown_citations": [],
+          "collisions": [
+            "plaintiff.01"
+          ],
+          "merged_collisions": []
+        },
+        {
+          "doc_id": "dps_002",
+          "learned_from": [
+            "dps_001",
+            "dps_003",
+            "dps_004",
+            "dps_005"
+          ],
+          "line_recall": 0.3906,
+          "slot_recall": 0.5909,
+          "intake_sufficiency": 0.8421,
+          "unfilled": [
+            "contract_date",
+            "salary_continuation_start",
+            "severance_amount"
+          ],
+          "type_conformance": 1.0,
+          "type_failures": [],
+          "citation_recall": 1.0,
+          "unknown_citations": [],
+          "collisions": [
+            "plaintiff.01"
+          ],
+          "merged_collisions": []
+        },
+        {
+          "doc_id": "dps_003",
+          "learned_from": [
+            "dps_001",
+            "dps_002",
+            "dps_004",
+            "dps_005"
+          ],
+          "line_recall": 0.45,
+          "slot_recall": 0.6364,
+          "intake_sufficiency": 0.8421,
+          "unfilled": [
+            "contract_date",
+            "salary_continuation_start",
+            "severance_amount"
+          ],
+          "type_conformance": 1.0,
+          "type_failures": [],
+          "citation_recall": 0.6,
+          "unknown_citations": [
+            "BetrVG",
+            "\u00a7 102 BetrVG"
+          ],
+          "collisions": [
+            "plaintiff.01"
+          ],
+          "merged_collisions": []
+        },
+        {
+          "doc_id": "dps_004",
+          "learned_from": [
+            "dps_001",
+            "dps_002",
+            "dps_003",
+            "dps_005"
+          ],
+          "line_recall": 0.2769,
+          "slot_recall": 0.4762,
+          "intake_sufficiency": 0.6842,
+          "unfilled": [
+            "contract_date",
+            "monthly_salary",
+            "notice_date",
+            "salary_continuation_start",
+            "severance_amount",
+            "termination_date"
+          ],
+          "type_conformance": 1.0,
+          "type_failures": [],
+          "citation_recall": 1.0,
+          "unknown_citations": [],
+          "collisions": [
+            "plaintiff.01"
+          ],
+          "merged_collisions": []
+        },
+        {
+          "doc_id": "dps_005",
+          "learned_from": [
+            "dps_001",
+            "dps_002",
+            "dps_003",
+            "dps_004"
+          ],
+          "line_recall": 0.3125,
+          "slot_recall": 0.5238,
+          "intake_sufficiency": 0.7368,
+          "unfilled": [
+            "contract_date",
+            "monthly_salary",
+            "salary_continuation_start",
+            "severance_amount",
+            "termination_date"
+          ],
+          "type_conformance": 1.0,
+          "type_failures": [],
+          "citation_recall": 1.0,
+          "unknown_citations": [],
+          "collisions": [
+            "plaintiff.01"
+          ],
+          "merged_collisions": []
+        }
+      ],
+      "corruptions": [
+        {
+          "name": "locked_span_reworded",
+          "expected_check": "locked_spans",
+          "detected": true,
+          "severity": "blocker",
+          "message": "Locked text altered or missing: factual_background.00"
+        },
+        {
+          "name": "unknown_statute",
+          "expected_check": "statute_whitelist",
+          "detected": true,
+          "severity": "blocker",
+          "message": "Statutes not present in the learned corpus: \u00a7 823 ZPO"
+        },
+        {
+          "name": "exhibit_deleted",
+          "expected_check": "item_count",
+          "detected": true,
+          "severity": "warning",
+          "message": "Expected 6 item(s) in documents_attached, found 5."
+        },
+        {
+          "name": "dates_reversed",
+          "expected_check": "date_order",
+          "detected": true,
+          "severity": "blocker",
+          "message": "contract_date (2020-03-01) is after plaintiff_hire_date (2020-02-10)"
+        },
+        {
+          "name": "required_value_missing",
+          "expected_check": "required_slots",
+          "detected": true,
+          "severity": "blocker",
+          "message": "missing values: case_no"
+        },
+        {
+          "name": "derivation_broken",
+          "expected_check": "derivation",
+          "detected": true,
+          "severity": "warning",
+          "message": "severance_amount is \u20ac1,000, but 6 * monthly_salary gives \u20ac41,400"
+        },
+        {
+          "name": "passage_repeated",
+          "expected_check": "no_repeated_content",
+          "detected": true,
+          "severity": "blocker",
+          "message": "Repeated content: legal_grounds.03 restates factual_background.09 (100%): \"the stated reason was consolidation of quality functions at...\"."
+        }
+      ],
+      "skipped": [],
+      "notes": []
+    },
+    {
+      "doc_type": "cfd",
+      "template_id": "cfd-v1",
+      "in_sample_coverage": 0.3839,
+      "means": {
+        "line_recall": 0.2235,
+        "slot_recall": 0.3836,
+        "intake_sufficiency": 0.7683,
+        "type_conformance": 1.0,
+        "citation_recall": 0.9167
+      },
+      "detection_rate": 1.0,
+      "holdouts": [
+        {
+          "doc_id": "cfd_001",
+          "learned_from": [
+            "cfd_002",
+            "cfd_003"
+          ],
+          "line_recall": 0.2329,
+          "slot_recall": 0.35,
+          "intake_sufficiency": 0.7333,
+          "unfilled": [
+            "contract_date",
+            "contract_value",
+            "interest_start_date",
+            "legal_and_expert_fees_amount"
+          ],
+          "type_conformance": 1.0,
+          "type_failures": [],
+          "citation_recall": 1.0,
+          "unknown_citations": [],
+          "collisions": [
+            "damages_claimed.01",
+            "plaintiff.00",
+            "plaintiff.01",
+            "plaintiff.02",
+            "plaintiff.03"
+          ],
+          "merged_collisions": []
+        },
+        {
+          "doc_id": "cfd_002",
+          "learned_from": [
+            "cfd_001",
+            "cfd_003"
+          ],
+          "line_recall": 0.2297,
+          "slot_recall": 0.3889,
+          "intake_sufficiency": 0.7857,
+          "unfilled": [
+            "contract_date",
+            "expert_witness_fees_amount",
+            "lost_contract_value"
+          ],
+          "type_conformance": 1.0,
+          "type_failures": [],
+          "citation_recall": 0.75,
+          "unknown_citations": [
+            "\u00a7 434 BGB"
+          ],
+          "collisions": [
+            "damages_claimed.01",
+            "plaintiff.00",
+            "plaintiff.01",
+            "plaintiff.02",
+            "plaintiff.03"
+          ],
+          "merged_collisions": []
+        },
+        {
+          "doc_id": "cfd_003",
+          "learned_from": [
+            "cfd_001",
+            "cfd_002"
+          ],
+          "line_recall": 0.2078,
+          "slot_recall": 0.4118,
+          "intake_sufficiency": 0.7857,
+          "unfilled": [
+            "contract_date",
+            "contract_value",
+            "expert_witness_fees_amount"
+          ],
+          "type_conformance": 1.0,
+          "type_failures": [],
+          "citation_recall": 1.0,
+          "unknown_citations": [],
+          "collisions": [
+            "damages_claimed.01",
+            "plaintiff.00",
+            "plaintiff.01",
+            "plaintiff.02",
+            "plaintiff.03"
+          ],
+          "merged_collisions": []
+        }
+      ],
+      "corruptions": [
+        {
+          "name": "subtotal_tampered",
+          "expected_check": "money_subtotals",
+          "detected": true,
+          "severity": "blocker",
+          "message": "subtotal \u20ac1 does not match its items (\u20ac0); total \u20ac20,000 does not match the subtotals (\u20ac20,001)"
+        },
+        {
+          "name": "total_tampered",
+          "expected_check": "money_subtotals",
+          "detected": true,
+          "severity": "blocker",
+          "message": "total \u20ac999,999 does not match the subtotals (\u20ac20,000)"
+        },
+        {
+          "name": "locked_span_reworded",
+          "expected_check": "locked_spans",
+          "detected": true,
+          "severity": "blocker",
+          "message": "Locked text altered or missing: relief_sought.00"
+        },
+        {
+          "name": "unknown_statute",
+          "expected_check": "statute_whitelist",
+          "detected": true,
+          "severity": "blocker",
+          "message": "Statutes not present in the learned corpus: \u00a7 823 ZPO"
+        },
+        {
+          "name": "exhibit_deleted",
+          "expected_check": "item_count",
+          "detected": true,
+          "severity": "warning",
+          "message": "Expected 6 item(s) in documents_attached, found 5."
+        },
+        {
+          "name": "dates_reversed",
+          "expected_check": "date_order",
+          "detected": true,
+          "severity": "blocker",
+          "message": "contract_date (2025-12-01) is after interest_start_date (2025-03-12)"
+        },
+        {
+          "name": "required_value_missing",
+          "expected_check": "required_slots",
+          "detected": true,
+          "severity": "blocker",
+          "message": "missing values: case_no"
+        },
+        {
+          "name": "passage_repeated",
+          "expected_check": "no_repeated_content",
+          "detected": true,
+          "severity": "blocker",
+          "message": "Repeated content: factual_background.08 restates factual_background.06 (100%): \"defendant delivered the navigation suite on february 9 2026...\"."
+        }
+      ],
+      "skipped": [],
+      "notes": []
+    }
+  ]
+}

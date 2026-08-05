@@ -8,7 +8,7 @@ without a language model ever touching the legal language.**
 [![CI](https://github.com/tbunarjyan/legal-ai-challange/actions/workflows/ci.yml/badge.svg)](https://github.com/tbunarjyan/legal-ai-challange/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-269%20passing-brightgreen.svg)](tests)
+[![Tests](https://img.shields.io/badge/tests-271%20passing-brightgreen.svg)](tests)
 [![API key](https://img.shields.io/badge/API%20key-optional-success.svg)](#no-key-no-problem)
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [The agents](#four-agents-and-everything-that-is-deliberately-not-one) · [Results](#what-it-produces-measured) · [Docs](#documentation)
@@ -86,7 +86,7 @@ Everything else installs itself.
 
 ```bash
 git clone https://github.com/tbunarjyan/legal-ai-challange.git
-cd legal-pattern-system
+cd legal-ai-challange
 make start
 ```
 
@@ -234,14 +234,14 @@ stage and model call to the terminal as it happens.
 ## Project layout
 
 ```
-legal-pattern-system/
+legal-ai-challange/
 ├─ corpus/              8 sample filings, German employment and contract law in English
 ├─ web/                 the app: Next.js 16, seven screens  (see web/README.md)
 ├─ docs/                architecture, data analysis, walkthrough, evaluation
 ├─ examples/            case facts for a new dismissal suit and a new damages claim
 ├─ prompts/             annotator / synthesizer / drafter / critic / transcriber, versioned
 ├─ config.yaml          every tunable in the system
-├─ tests/               269 tests, offline, ~18 seconds
+├─ tests/               271 tests, offline, ~18 seconds
 └─ src/lps/
    ├─ schemas/          every structure that crosses a boundary, as Pydantic models
    ├─ ingestion/        PDF pages -> images -> markdown, one vision call per page

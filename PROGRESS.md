@@ -268,7 +268,7 @@ a filing and the one this design is least able to notice.
 ```bash
 make demo        # both types: learn -> approve -> generate -> check, offline and free
 make eval        # held-out reconstruction + corruption suite
-make test        # 269 tests, offline, ~18 seconds
+make test        # 271 tests, offline, ~18 seconds
 make test-web    # typecheck, lint and build the app
 make providers   # the configured model backends, and whether their keys work
 make start       # the API on localhost:8000 and the app on localhost:3000
